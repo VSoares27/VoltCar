@@ -60,7 +60,7 @@ jobs:
       - name: Build e Push Backend (sha e latest)
         uses: docker/build-push-action@v6
         with:
-          context: ./backend
+          context: ./api
           push: ${{ github.event_name == 'push' }}
           tags: |
             ${{ env.BACKEND_IMAGE }}:${{ github.sha }}
