@@ -1,0 +1,35 @@
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Certificados e chaves privadas
+*.pem
+*.key
+*.crt
+certs/
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backend (PHP)
+backend/vendor/
+.phpunit.result.cache
+
+# Dados locais persistentes de containers 
+pgdata/
+promdata/
+
+# IDEs, editores e Sistema Operacional
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
