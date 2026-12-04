@@ -1,0 +1,128 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  REGISTRY: ghcr.io
+  BACKEND_IMAGE: ghcr.io/${{ github.repository_owner }}/race-backend
+  FRONTEND_IMAGE: ghcr.io/${{ github.repository_owner }}/race-frontend
+  NGINX_IMAGE: ghcr.io/${{ github.repository_owner }}/race-nginx
+
+jobs:
+  # 1. Testes do Back + Lint/Build do Front + Push no GHCR
+  test-and-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Validar sintaxe do Backend PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Rodar lint/testes do Backend
+        run: |
+          php -l backend/src/index.php
+          php backend/tests/validation.test.php
+
+      - name: Setup Node.js para o Frontend
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Lint e Build do Frontend React
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Login no GitHub Container Registry (GHCR)
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build e Push Backend (sha e latest)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ env.BACKEND_IMAGE }}:${{ github.sha }}
+            ${{ env.BACKEND_IMAGE }}:latest
+
+      - name: Build e Push Frontend (sha e latest)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ env.FRONTEND_IMAGE }}:${{ github.sha }}
+            ${{ env.FRONTEND_IMAGE }}:latest
+
+      - name: Build e Push Nginx (sha e latest)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./nginx
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ env.NGINX_IMAGE }}:${{ github.sha }}
+            ${{ env.NGINX_IMAGE }}:latest
+
+  # 2. Teste de Integração com Docker Compose no Runner (R4)
+  integration-test:
+    runs-on: ubuntu-latest
+    needs: test-and-build
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Preparar .env de teste
+        run: cp .env.example .env
+
+      - name: Subir stack e validar /api/health e CRUD no banco
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+          sleep 10
+          curl -f http://localhost:8080/api/health
+          curl -f -X POST http://localhost:8080/api/setups \
+            -H "Content-Type: application/json" \
+            -d '{"track_name":"Silverstone","car_model":"BMW M4 GT3","lap_time":"01:58.100","lap_time_ms":118100,"tire_compound":"Hard","setup_notes":"Teste CI"}'
+          curl -f http://localhost:8080/api/setups | grep "Silverstone"
+
+      - name: Derrubar containers de teste
+        if: always()
+        run: docker compose -f docker-compose.yml -f docker-compose.dev.yml down -v
+
+  # 3. Deploy no PaaS (Render) e Teste Pós-Deploy (somente na main)
+  deploy:
+    runs-on: ubuntu-latest
+    needs: integration-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: Acionar Deploy Hooks no Render
+        run: |
+          curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_BACKEND }}"
+          curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_FRONTEND }}"
+          curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_NGINX }}"
+
+      - name: Aguardar rollout e validar URL pública HTTPS (R4)
+        run: |
+          sleep 45
+          curl -f "${{ secrets.APP_PUBLIC_URL }}/api/health"
+          curl -f "${{ secrets.APP_PUBLIC_URL }}/api/setups"
