@@ -32,8 +32,8 @@ jobs:
 
       - name: Rodar lint/testes do Backend
         run: |
-          php -l backend/src/index.php
-          php backend/tests/validation.test.php
+          php -l api/index.php
+          php api/tests/validation.test.php
 
       - name: Setup Node.js para o Frontend
         uses: actions/setup-node@v4
