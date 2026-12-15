@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
 function lapTimeToMs(lap) {
   const match = /^(\d{2}):(\d{2})\.(\d{3})$/.exec(lap);
   if (!match) return 0;
@@ -22,8 +24,8 @@ export default function App() {
   async function refreshSetups() {
     try {
       const [healthRes, setupsRes] = await Promise.all([
-        fetch('/api/health'),
-        fetch('/api/setups'),
+        fetch(`${API_BASE}/api/health`),
+        fetch(`${API_BASE}/api/setups`),
       ]);
       setHealth(healthRes.ok ? 'ok' : 'error');
       if (setupsRes.ok) {
@@ -40,8 +42,8 @@ export default function App() {
     async function fetchInitialData() {
       try {
         const [healthRes, setupsRes] = await Promise.all([
-          fetch('/api/health'),
-          fetch('/api/setups'),
+          fetch(`${API_BASE}/api/health`),
+          fetch(`${API_BASE}/api/setups`),
         ]);
         if (!ignore) {
           setHealth(healthRes.ok ? 'ok' : 'error');
@@ -64,7 +66,7 @@ export default function App() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const res = await fetch('/api/setups', {
+    const res = await fetch(`${API_BASE}/api/setups`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -86,7 +88,7 @@ export default function App() {
   }
 
   async function handleDelete(id) {
-    const res = await fetch(`/api/setups/${id}`, { method: 'DELETE' });
+    const res = await fetch(`${API_BASE}/api/setups/${id}`, { method: 'DELETE' });
     if (res.ok) {
       refreshSetups();
     }
