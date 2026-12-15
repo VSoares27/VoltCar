@@ -1,0 +1,28 @@
+server {
+    listen 8080;
+
+    location / {
+        proxy_pass http://${FRONTEND_HOST};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    location /api/ {
+        proxy_pass http://${BACKEND_HOST};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location /metrics {
+        proxy_pass http://${BACKEND_HOST}/metrics;
+        proxy_set_header Host $host;
+    }
+
+     location /prometheus/ {
+         proxy_pass http://${PROMETHEUS_HOST}/;
+         proxy_set_header Host $host;
+         proxy_set_header X-Real-IP $remote_addr;
+     }
+}

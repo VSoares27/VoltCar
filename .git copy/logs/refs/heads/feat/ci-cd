@@ -1,0 +1,4 @@
+0000000000000000000000000000000000000000 4652b01af7922dae4d70c357f4af1f8c71ccd4fa VSoares27 <victorsoares27306@gmail.com> 1796391735 -0300	branch: Created from HEAD
+4652b01af7922dae4d70c357f4af1f8c71ccd4fa 35c668b2738f57a6e51225500ecee085f0608e9f VSoares27 <victorsoares27306@gmail.com> 1796391759 -0300	commit: feat: ci-cd implemented
+35c668b2738f57a6e51225500ecee085f0608e9f 2433703c85cb071fdaafacc23c2d7b0823284025 VSoares27 <victorsoares27306@gmail.com> 1796391930 -0300	commit: fix: workflow fixed
+2433703c85cb071fdaafacc23c2d7b0823284025 0c16c20a403dbb1f3974fd9201aedddbb506bf81 VSoares27 <victorsoares27306@gmail.com> 1796392117 -0300	commit: fix: adjusts routes for backend in workflow

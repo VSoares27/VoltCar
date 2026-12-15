@@ -1,0 +1,1 @@
+fix(frontend): usa node 22.12 alpine e binding musl nativo do rolldown
