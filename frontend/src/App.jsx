@@ -98,7 +98,7 @@ export default function App() {
     <main className="container">
       <header className="header">
         <div>
-          <h1>VoltCar</h1>
+          <h1>IFPE</h1>
           <p className="subtitle">Race Setup &amp; Lap Logbook</p>
         </div>
         <span className={`status ${health}`}>
