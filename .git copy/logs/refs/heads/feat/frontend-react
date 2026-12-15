@@ -1,3 +1,0 @@
-0000000000000000000000000000000000000000 0a8c52cadd0ad1c5d85e2ac2b1b4f03453b57975 VSoares27 <victorsoares27306@gmail.com> 1797289178 -0300	branch: Created from HEAD
-0a8c52cadd0ad1c5d85e2ac2b1b4f03453b57975 0beb2335b2483ad5e4626448fef8d998175bf2e4 VSoares27 <victorsoares27306@gmail.com> 1797289699 -0300	commit: feat(frontend): adiciona interface React VoltCar e Dockerfile multi-stage
-0beb2335b2483ad5e4626448fef8d998175bf2e4 47dce6d3c96bc8399cc5189cfd4046381c8d7424 VSoares27 <victorsoares27306@gmail.com> 1797294213 -0300	commit: fix(frontend): usa node 22.12 alpine e binding musl nativo do rolldown

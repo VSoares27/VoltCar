@@ -1,3 +1,0 @@
-0000000000000000000000000000000000000000 ca163c1114a4475334be67319f776ec8287140c8 VSoares27 <victorsoares27306@gmail.com> 1797288296 -0300	branch: Created from HEAD
-ca163c1114a4475334be67319f776ec8287140c8 4b959c70af0986fceceef9136185af12e998c3f3 VSoares27 <victorsoares27306@gmail.com> 1797288614 -0300	commit: feat(backend): implementa API CRUD, healthcheck, métricas e Dockerfile
-4b959c70af0986fceceef9136185af12e998c3f3 aaa0cf5d8d5511b355eb41ab975121beca3f8eb4 VSoares27 <victorsoares27306@gmail.com> 1797289075 -0300	pull: Fast-forward
