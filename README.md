@@ -2,8 +2,8 @@
 
 > **Aplicação web containerizada para registro de telemetria básica, tempos de volta e acertos mecânicos (setups) em circuitos de corrida.**
 
-* **URL de Produção:** `https://voltcar.onrender.com` *(substituir pela URL pública gerada pelo Render após o deploy)*
-* **Repositório:** `https://github.com/<usuario-ou-org>/VoltCar`
+* **URL de Produção:** `https://voltcar-frontend.onrender.com/`
+* **Repositório:** `https://github.com/VSoares27/VoltCar`
 
 ---
 
